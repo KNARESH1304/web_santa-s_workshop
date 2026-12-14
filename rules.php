@@ -12,7 +12,7 @@ function options(array $b,int $n): array {
     foreach($b as $i=>$v) if($v!==0 && (intdiv($i,$n)===intdiv($z,$n)||$i%$n===$z%$n)) $out[]=$i;
     return $out;
 }
-// A chain slide is a sequence of adjacent swaps; one user action.
+// A chain slide is a sequence of adjacent swaps; one users action.
 function slide(array $b,int $n,int $i): ?array {
     if(!in_array($i,options($b,$n),true)) return null;
     $z=array_search(0,$b,true);
