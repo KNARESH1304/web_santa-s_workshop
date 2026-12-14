@@ -189,7 +189,7 @@ try {
         if(!$f||(int)$f['id']===$uid)fail(422,'Choose another existing account.');
         $fid=(int)$f['id'];
         // Lock the other account for mutual invitation consistency. Opposite concurrent
-        // requests may deadlock; rollback and refresh is safe, no partial invitation.
+        // requests may deadlock; rollbacks and refresh is safe, no partial invitation.
         q($db,'SELECT id FROM sw_users WHERE id=? FOR UPDATE',[$fid]);
         if(one($db,'SELECT sender FROM sw_friends WHERE (sender=? AND receiver=?) OR (sender=? AND receiver=?)',[$uid,$fid,$fid,$uid]))fail(409,'Friendship already exists.');
         q($db,'INSERT INTO sw_friends(sender,receiver) VALUES(?,?)',[$uid,$fid]);break;
